@@ -73,7 +73,8 @@ p { line-height: 1.65; }
   font-size: .595rem;
   font-weight: 500;
 }
-nav { gap: clamp(1.75rem, 3.4vw, 3.7rem); font-size: .97rem; font-weight: 500; }
+nav { gap: clamp(1.35rem, 3vw, 3.4rem); font-size: .97rem; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: inherit; }
 nav a:not(.pill) { padding-block: .85rem; }
 .pill {
   width: fit-content;
@@ -148,7 +149,7 @@ h1 em {
   grid-template-columns: 1fr 1.12fr 1fr;
   padding-block: clamp(3.5rem, 4.9vw, 5.4rem) var(--space);
 }
-.services > div { padding-inline: clamp(2rem, 4.1vw, 4.4rem); }
+.services > div { display: flex; flex-direction: column; padding-inline: clamp(2rem, 4.1vw, 4.4rem); }
 .services > div + div { border-left: 1px solid var(--rule); }
 .services > div:first-child { padding-left: 0; }
 .services > div:last-child { padding-right: 0; }
@@ -176,6 +177,18 @@ h1 em {
   text-wrap: pretty;
 }
 .services p { max-width: 36ch; }
+.service-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  gap: .55rem;
+  align-items: center;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.service-link .arrow { color: #a45027; }
 
 /* Featured work */
 .project { background: #eaf0ed; }
@@ -259,6 +272,8 @@ dd { font-variant-numeric: tabular-nums; color: white; }
 
 @media (hover: hover) {
   nav a:not(.pill):hover, .email:hover, .legal a:hover { color: var(--sand); }
+  .service-link:hover { color: #93471e; }
+  .service-link:hover .arrow { transform: translateY(3px); }
   .pill:hover { background: #fff; color: var(--ink); border-color: #fff; }
   .primary:hover .arrow { transform: translateY(3px); }
   .text-link:hover .arrow, .email:hover .arrow, .outline:hover .arrow { transform: translate(2px,-2px); }
@@ -307,7 +322,8 @@ dd { font-variant-numeric: tabular-nums; color: white; }
     padding: 2rem 0;
   }
   .services > div + div { border-top: 1px solid var(--rule); border-left: 0; }
-  .icon { width: 2.25rem; height: 2.25rem; grid-row: span 2; }
+  .icon { width: 2.25rem; height: 2.25rem; grid-row: span 3; }
+  .service-link { padding-top: .5rem; }
   .services h2 { font-size: 1.52rem; margin-block: .2rem .55rem; }
   .services p { max-width: none; font-size: 1rem; }
   .feature { gap: 2.1rem; }
@@ -318,11 +334,10 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .up { margin-left: auto; }
 }
 @media (max-width: 36rem) {
-  nav a:not(.pill) { display: none; }
   .hero { min-height: clamp(35rem, 73svh, 42rem); }
   .landscape { object-position: 71% 50%; }
   .hero::after {
-    background: linear-gradient(180deg, rgb(3 25 33 / .6), rgb(4 28 34 / .17) 23%, rgb(3 26 32 / .57) 45%, rgb(3 26 32 / .79) 82%, rgb(3 26 32 / .46));
+    background: linear-gradient(180deg, rgb(3 25 33 / .66), rgb(3 25 33 / .57) 20%, rgb(4 28 34 / .21) 31%, rgb(3 26 32 / .57) 45%, rgb(3 26 32 / .79) 82%, rgb(3 26 32 / .46));
   }
   .intro { padding-block: 8.5rem 5rem; justify-content: flex-end; }
   h1 { font-size: 10.1vw; }
@@ -477,7 +492,16 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .text-link { font-size: .97rem; }
 }
 @media (max-width: 40rem) {
-  nav a:not(.pill) { display: none; }
+  .topbar { display: grid; grid-template-columns: 1fr auto; padding-top: 1rem; }
+  nav { display: contents; }
+  .nav-links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-block: .3rem .1rem;
+    font-size: clamp(.86rem, 3.7vw, .98rem);
+  }
+  .outline { grid-area: 1 / 2; }
   .intro { padding-bottom: 4rem; }
 }
 @media (max-width: 26rem) {
@@ -489,9 +513,106 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .highlights svg:first-child { width: 1.4rem; height: 1.4rem; }
 }
 
+/* Healthcare projects */
+.systems { background: var(--ink); color: var(--page); }
+.systems .feature { grid-template-columns: 1fr 1.08fr; }
+.systems .label, .papers small, .papers .arrow { color: var(--sand); }
+.systems .label::before { background: var(--sand); }
+.systems .feature p:not(.label) { color: #deebe8; }
+.papers h3 { margin: 0 0 1.05rem; font-weight: 500; font-size: 1.3rem; letter-spacing: -.025em; }
+.papers a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: clamp(1.075rem, 1.34vw, 1.35rem);
+  letter-spacing: -.015em;
+  line-height: 1.4;
+  padding-block: 1.24rem;
+  border-top: 1px solid rgb(255 255 255 / .25);
+}
+.papers a:last-child { border-bottom: 1px solid rgb(255 255 255 / .25); }
+.papers small { display: block; margin-bottom: .35rem; font-size: .865rem; letter-spacing: .01em; }
+.papers .arrow { width: 1.3rem; height: 1.3rem; }
+.fraud {
+  border-top: 1px solid rgb(255 255 255 / .25);
+  padding-block: calc(.68 * var(--space));
+}
+.fraud h2 { margin-bottom: 0; }
+.fraud .label, .extraction .label { letter-spacing: .12em; }
+@media (hover: hover) {
+  .papers a:hover { color: var(--sand); }
+  .papers a:hover .arrow { transform: translate(2px,-2px); }
+}
+
+/* Clinical note and extracted fields */
+.extraction { grid-template-columns: 1fr 1.08fr; }
+.example {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.45rem, 3.1vw, 3.3rem);
+  background: #eaf0ed;
+  border-radius: .55rem;
+}
+.example figcaption { color: var(--body); font-weight: 500; font-size: .875rem; }
+.example blockquote {
+  margin: 1rem 0 1.65rem;
+  font: normal clamp(1.3rem, 1.78vw, 1.75rem)/1.35 Georgia, "Times New Roman", serif;
+  letter-spacing: -.024em;
+  text-wrap: pretty;
+}
+.example dl {
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-content: stretch;
+  gap: 0;
+  line-height: 1.5;
+  color: var(--body);
+}
+.example dt, .example dd { border-top: 1px solid #c4d2cc; padding-block: .72rem; }
+.example dd { color: var(--ink); text-align: right; padding-left: .6rem; font-weight: 600; }
+
+/* Team */
+.team { padding-block: var(--space); }
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 2rem;
+}
+.profiles article {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+.profiles h3 {
+  margin: 0 0 1rem;
+  font: normal clamp(2rem, 2.8vw, 2.9rem)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+.profiles p {
+  color: var(--body);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.profiles p + p { margin-top: .75rem; }
+.profiles p:last-of-type { margin-bottom: 1.1rem; }
+.profiles .text-link { gap: .65rem; margin-top: auto; min-height: 2.75rem; }
+@media (max-width: 46rem) {
+  .systems .feature, .extraction, .profiles { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .systems .fraud { gap: 1.1rem; padding-block: 2.75rem; }
+  .profiles { margin-top: 1.3rem; }
+  .profiles p { max-width: none; }
+  .papers a { padding-block: 1.08rem; }
+  .example { padding: clamp(1.12rem, 5vw, 2rem); }
+  .example dl { font-size: .91rem; }
+  .extraction .label { font-size: .7rem; }
+}
+
 @media print {
   .hero, footer, h1 em, .contact .label, address, address strong, dl, dd, .legal, .legal a { background: white; color: black; }
-  .landscape, .hero::after, .trend, nav, .pill, .legal a, .arrow, .feature img, .skip { display: none; }
+  .landscape, .hero::after, .trend, nav, .pill, .legal a, .arrow, .feature img, .skip, .service-link { display: none; }
   .wrap { width: 100%; }
   .topbar, .hero { min-height: 0; }
   .intro, .feature, .services, .contact { padding-block: 1.25rem; }
@@ -522,4 +643,13 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .contact > div { grid-column: 1 / -1; }
   .email { font-size: 15pt; }
   .legal { padding: 0; }
+  .systems, .systems .label, .systems .feature p:not(.label), .papers small, .example { background: white; color: black; }
+  .papers { margin-top: 1rem; }
+  .papers a, .papers small { font-size: 10pt; padding-block: .2rem; }
+  .example { display: none; }
+  .team { padding-block: 1rem; }
+  .profiles { gap: 1.5rem; margin-top: .5rem; }
+  .profiles article { break-inside: avoid; padding-top: .5rem; }
+  .profiles h3 { font-size: 18pt; }
+  .profiles p { color: black; font-size: 11pt; }
 }
