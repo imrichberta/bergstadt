@@ -1,56 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>My Data Science Site</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
-
-  <!-- Link to external CSS file -->
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bergstadt Consulting | Data Analysis, Research &amp; Strategy</title>
+  <meta name="description" content="Bergstadt Consulting provides data analysis, applied research and strategic advice for companies and public institutions, with expertise in healthcare in Slovakia.">
+  <meta name="theme-color" content="#0c3036">
+  <link rel="icon" type="image/svg+xml" href="assets/znak.svg">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <nav>
-    <h2>My Site</h2>
-    <button id="bio-tab" class="active" onclick="showSection('bio')">Bio</button>
-    <div style="margin: 1rem 0;"></div>
-    <h3 class="group-title">Health Data</h3>
-    <button id="ems-tab" onclick="showSection('ems')">EMS Data</button>
-  </nav>
-  <main>
-    <section id="bio" class="active">
-      <h1>Bio</h1>
-      <p>Some content here...</p>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero">
+    <img class="landscape" src="assets/bergstadt.jpg" width="1962" height="801" alt="" fetchpriority="high">
+
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Bergstadt Consulting – home">
+        <svg viewBox="0 0 56 40" width="54" height="40" fill="none" aria-hidden="true">
+          <path d="M2 35 21 5l19 30M15 35l18-27 21 27M26 35l7-10 7 10" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+          <circle cx="45" cy="8" r="3.3" fill="var(--sand)"/>
+        </svg>
+        <span>Bergstadt <small>Consulting</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#research">Research</a>
+        <a href="#pharma">Pharma</a>
+        <a class="pill outline" href="#contact">Contact
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="wrap intro">
+      <h1>Decisions <em>backed by data.</em></h1>
+      <p>We help companies and public institutions understand local needs, compare options and decide where to invest.</p>
+      <a class="pill primary" href="#services">Our services
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>
+      </a>
+    </div>
+
+    <svg class="trend" viewBox="0 0 830 330" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="line">
+          <stop stop-color="#ffe2bb" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#ffe2bb" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff5db"/>
+        </linearGradient>
+        <linearGradient id="guide" x2="0" y2="1">
+          <stop stop-color="#fff" stop-opacity=".54"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M135 238V330M279 161V330M415 186V330M592 74V330M731 106V330" stroke="url(#guide)" stroke-dasharray="3 6"/>
+      <path d="M0 278 135 238 279 161 415 186 592 74 731 106 835 14" stroke="url(#line)" stroke-width="1.45"/>
+      <g fill="#ffe2bb">
+        <circle cx="135" cy="238" r="3.6"/><circle cx="279" cy="161" r="4.3"/>
+        <circle cx="415" cy="186" r="4.3"/><circle cx="592" cy="74" r="5.6"/>
+        <circle cx="731" cy="106" r="4.3"/>
+      </g>
+      <circle cx="592" cy="74" r="14" fill="#ffe2bb" fill-opacity=".12" stroke="#ffe2bb" stroke-opacity=".84"/>
+    </svg>
+  </header>
+
+  <main id="main">
+    <div id="sluzby"></div>
+    <section id="services" class="wrap services" aria-label="Our services">
+      <div>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M5 42h38M9 35v-8m10 8V21m10 14V24m10 11V16M6 20l13-10 10 5 11-10"/>
+          <circle cx="40" cy="5" r="3.4"/>
+        </svg>
+        <h2>Data analysis</h2>
+        <p>We bring data from different sources together. Maps and charts reveal patterns that national averages can hide.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="20" cy="20" r="15.5" fill="none"/>
+          <path d="m31 31 12 12M11 22l7-6 7 7 8-11"/>
+          <circle cx="18" cy="16" r="3.4"/>
+        </svg>
+        <h2>Applied research</h2>
+        <p>We design studies around a specific question, test the evidence and explain what the results mean in practice.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 6h24a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H17l-9 7v-7a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4ZM19 34h12l9 7v-7a4 4 0 0 0 4-4V16M12 16.5h8"/>
+          <circle cx="27" cy="16.5" r="3.4"/>
+        </svg>
+        <h2>Strategic advice</h2>
+        <p>We compare the likely costs, benefits and risks of each option so teams can set priorities and plan their next steps.</p>
+      </div>
     </section>
 
-    <section id="ems">
-      <!-- Increase the iframe height so that the entire map can be seen by scrolling the page -->
-      <iframe 
-        src="https://damp-lab-9921.ploomberapp.io/" 
-        width="100%" 
-        height="900" 
-        frameborder="0" 
-        scrolling="no"
-        style="border:none; overflow:hidden;"
-      ></iframe>
+    <section class="project" id="research" aria-label="Selected research">
+      <article class="wrap feature" aria-labelledby="women">
+        <img src="assets/index-zenskeho-zdravia.webp" width="1230" height="820" alt="" loading="lazy">
+        <div>
+          <p class="label">National study &nbsp;·&nbsp; 2024</p>
+          <h2 id="women">Women’s Health in the Slovak Republic</h2>
+          <p>We conducted the first study to map regional differences in women’s health across Slovakia using a composite index.</p>
+          <p>Our Women’s Health Index combines six equally weighted indicators, including travel time to a gynaecologist, attendance at preventive check-ups and breast cancer survival. Districts in Gemer and Spiš recorded some of the lowest scores, highlighting where targeted prevention could help.</p>
+          <div class="actions">
+            <a class="text-link" href="https://www.indexzenskehozdravia.sk/" hreflang="sk">Explore the project <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="text-link" href="https://mojamedicina.sk/content/dam/nextgen/whitelabel/emea/sk/sk/documents/%C5%BDensk%C3%A9%20zdravie%20v%20Slovenskej%20republike%202024.pdf" type="application/pdf" hreflang="sk">Full study <small>PDF · SK</small> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <article id="air-quality" class="wrap air" aria-labelledby="air">
+      <div class="feature">
+        <div class="study">
+          <p class="label">Nature Portfolio &nbsp;·&nbsp; 2026</p>
+          <h2 id="air">Air pollution and life expectancy in Slovakia</h2>
+          <p>Researchers matched 17 years of mortality records with air quality data from 2,924 Slovak municipalities. The link between air pollution and shorter lives was strongest in rural areas where households rely on solid fuels for heating.</p>
+          <p>Imrich Berta, Bergstadt’s managing director, is a joint first author of the study in <cite>npj Clean Air</cite>, a Nature Portfolio journal.</p>
+          <a class="text-link" href="https://www.nature.com/articles/s44407-026-00085-2" aria-label="Read the Nature Portfolio study, Quantification of life expectancy loss from air pollution in Slovakia">Read the Nature Portfolio study <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <figure class="estimate">
+          <img src="assets/airflow.svg" alt="" width="720" height="480" loading="lazy">
+          <figcaption>
+            <span>1.03 <i>years</i></span>
+            Estimated average loss of life expectancy in Slovakia linked to fine particle pollution (PM₂.₅).
+          </figcaption>
+        </figure>
+      </div>
+      <section id="coverage" class="coverage" aria-labelledby="media">
+        <div class="media-intro">
+          <div>
+            <h3 id="media">Media coverage</h3>
+            <p>The findings reached audiences in Slovakia and Czechia through at least 22 online articles and reports. JOJ 24 also featured the research on <cite>Štúdio 24</cite>.</p>
+          </div>
+          <div class="highlights">
+            <a href="https://spravy.stvr.sk/2026/06/znecistene-ovzdusie-skracuje-zivot-slovakov-v-priemere-o-viac-ako-rok-analyza-identifikovala-najrizikovejsie-regiony/" hreflang="sk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13v16a2 2 0 0 0 4 0V8h-4M19 21H5a2 2 0 0 1-2-2V3h1M7 8h6M7 12h6M7 16h4"/></svg>
+              <span><b>STVR News</b><span>Read the report · 16 June 2026</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+            <a href="https://joj24.noviny.sk/studio-joj-24/1224735-studio-24-znecistene-ovzdusie-skracuje-zivot" hreflang="sk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z"/></svg>
+              <span><b>Štúdio 24 on JOJ 24</b><span>Watch the discussion · 22 June 2026</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </div>
+        </div>
+        <details>
+          <summary><span>Browse <strong>22 articles and reports</strong></span></summary>
+          <ul>
+            <li><a href="https://spravy.stvr.sk/2026/06/znecistene-ovzdusie-skracuje-zivot-slovakov-v-priemere-o-viac-ako-rok-analyza-identifikovala-najrizikovejsie-regiony/" hreflang="sk">
+              <span><b>STVR News</b><span>The regions most affected by air pollution · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://ct24.ceskatelevize.cz/clanek/veda/znecisteni-vzduchu-krade-na-slovensku-lidem-az-dva-roky-zivota-grafika-ukazuje-kde-je-nejhur-374667" hreflang="cs">
+              <span><b>ČT24</b><span>Mapping the life expectancy gap in Slovakia · Czech</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://enrsi.stvr.sk/articles/news/452459/air-pollution-cuts-life-expectancy-in-slovakia-by-more-than-one-year" hreflang="en">
+              <span><b>Radio Slovakia International</b><span>Slovakia’s national estimate explained · English</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.ta3.com/slovensko/clanok/1055445/znecisteny-vzduch-skracuje-slovakom-zivot-o-viac-nez-rok-vyplyva-zo-studie-kde-je-kvalita-ovzdusia-najhorsia" hreflang="sk">
+              <span><b>TA3</b><span>Where air quality is poorest · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://dennikn.sk/minuta/5397954/" hreflang="sk">
+              <span><b>Denník N</b><span>First results from the national study · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://dennikn.sk/minuta/5444534/" hreflang="sk">
+              <span><b>Denník N</b><span>Follow-up on regional differences · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.teraz.sk/zdravie/studia-znecistene-ovzdusie-skracuj/970708-clanok.html" hreflang="sk">
+              <span><b>TASR · Teraz.sk</b><span>National findings and health risks · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.teraz.sk/import/iep-nekvalitne-ovzdusie-skracuje-ziv/972067-clanok.html" hreflang="sk">
+              <span><b>TASR · Teraz.sk</b><span>Household heating and local exposure · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.pravda.sk/spravy/domace/clanok/2011757-nova-studia-odhalila-kde-sa-na-slovensku-zije-najmenej-zdravo-za-vsetkym-je-vzduch-ktory-dychame-mapka" hreflang="sk">
+              <span><b>Pravda</b><span>A map of affected municipalities · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.pravda.sk/vat/technologie/clanok/817995-slovakom-skracuje-zivot-neviditelny-problem-nova-studia-odhalila-znepokojujuce-cisla" hreflang="sk">
+              <span><b>Pravda</b><span>What 17 years of data reveal · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.pravda.sk/nazory/komentare/clanok/2011833-dedinky-v-udoli-nemusia-mat-vzdy-cisty-vzduch" hreflang="sk">
+              <span><b>Pravda</b><span>Commentary on air quality in valleys · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.startitup.sk/vzduch-skracuje-slovakom-zivot-az-o-2-roky-studia-v-nature-ukazala-ktore-obce-su-na-tom-najhorsie-mapa/" hreflang="sk">
+              <span><b>Startitup</b><span>Local differences in life expectancy · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://sita.sk/vzdravotnictve/znecistene-ovzdusie-skracuje-zivot-slovakov-v-priemere-o-viac-ako-rok-v-niektorych-obciach-az-o-dva-roky/" hreflang="sk">
+              <span><b>SITA</b><span>Health risks across Slovakia · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://relaxmagazin.sk/?p=54505" hreflang="sk">
+              <span><b>Relax</b><span>Air quality in small villages · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.ozdravme.sk/clanok/znecistene-ovzdusie-skracuje-zivot-slovakov-o-viac-ako-rok-ktore-regiony-su-najviac-zasiahnute" hreflang="sk">
+              <span><b>Ozdravme</b><span>Regional health risks · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.trend.sk/spravy/nad-slovenskom-sa-vznasa-tichy-zabijak-ktory-kradne-roky-zivota" hreflang="sk">
+              <span><b>TREND</b><span>Air pollution and life expectancy · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.zabratislavu.sk/sk/articles/slovenska-studia-ovzdusie-kratsi-zivot/" hreflang="sk">
+              <span><b>Za Bratislavu</b><span>Analysis of 2,924 municipalities · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.cas.sk/spravy/tichy-zabijak-na-slovensku-ludom-skracuje-zivot-o-viac-ako-rok-kde-je-to-najhorsie" hreflang="sk">
+              <span><b>Nový Čas</b><span>How exposure varies across Slovakia · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://lekari.sk/denne-spravy/mz-znecistene-ovzdusie-skracuje-zivot-slovakov-v-priemere-o-viac-ako-rok-news-65443" hreflang="sk">
+              <span><b>Lekári.sk</b><span>Ministry of Health news release · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://lekarskenoviny.sk/index.php/2026/06/17/znecistene-ovzdusie-skracuje-zivot-slovakov-v-priemere-o-viac-ako-rok/" hreflang="sk">
+              <span><b>Lekárske noviny</b><span>What the study means for public health · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://www.populair.sk/en/actual/when-the-air-we-breathe-takes-our-breath-away" hreflang="en">
+              <span><b>Populair</b><span>Slovak Environment Agency explainer · English</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+            <li><a href="https://oplyne.info/zistenia-studie-o-znecisteni-ovzdusia-na-slovensku/" hreflang="sk">
+              <span><b>O plyne</b><span>Solid fuels and household heating · Slovak</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a></li>
+          </ul>
+        </details>
+      </section>
+    </article>
+
+    <section class="pharma" id="pharma" aria-labelledby="pharmaceuticals">
+      <div class="wrap feature">
+        <div>
+          <p class="label">For pharmaceutical companies</p>
+          <h2 id="pharmaceuticals">Analytics and strategic planning</h2>
+        </div>
+        <div>
+          <p>How many patients could benefit from a treatment? Where do they face the greatest barriers to care?</p>
+          <p>We estimate patient populations, map treatment pathways and compare regional access to care. We turn the findings into concise briefing papers and presentations for medical affairs, market access and strategy teams.</p>
+          <a class="pill primary" href="mailto:bergstadtconsulting@gmail.com?subject=Request%20for%20pharmaceutical%20analytics%20and%20strategic%20support&amp;body=Hello%20Bergstadt%20Consulting%2C%0D%0A%0D%0AI%20would%20like%20to%20discuss%20a%20project%20with%20your%20team.%0D%0A%0D%0ACompany%3A%20%0D%0ATherapy%20area%20or%20market%3A%20%0D%0AQuestion%20we%20need%20to%20answer%3A%20%0D%0APreferred%20timeline%3A%20%0D%0A%0D%0AKind%20regards%2C%0D%0A">Request a proposal by email <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    function showSection(sectionId) {
-      document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(sectionId).classList.add('active');
-      document.getElementById('bio-tab').classList.remove('active');
-      document.getElementById('ems-tab').classList.remove('active');
 
-      if (sectionId === 'bio') {
-        document.getElementById('bio-tab').classList.add('active');
-      } else {
-        document.getElementById('ems-tab').classList.add('active');
-      }
-    }
-  </script>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2 class="label">Contact</h2>
+          <p class="contact-name">Imrich Berta</p>
+          <a class="email" href="mailto:bergstadtconsulting@gmail.com">bergstadtconsulting@gmail.com
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <address>
+          <strong>Bergstadt Consulting s. r. o.</strong><br>
+          Budovateľská 2182/20<br>
+          066 01 Humenné, Slovakia
+        </address>
+        <dl>
+          <dt>Company ID</dt><dd>55 616 011</dd>
+          <dt>Tax ID</dt><dd>2122036532</dd>
+          <dt>VAT ID</dt><dd>SK2122036532</dd>
+        </dl>
+      </div>
+      <div class="legal">
+        <p>Registered with the District Court of Prešov, Commercial Register, Section Sro, File No. 46265/P.</p>
+        <a href="https://finstat.sk/55616011">FinStat
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="up" href="#top" aria-label="Back to top">
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
