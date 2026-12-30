@@ -545,31 +545,9 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .papers a:hover .arrow { transform: translate(2px,-2px); }
 }
 
-/* Clinical note and extracted fields */
-.extraction { grid-template-columns: 1fr 1.08fr; }
-.example {
-  min-width: 0;
-  margin: 0;
-  padding: clamp(1.45rem, 3.1vw, 3.3rem);
-  background: #eaf0ed;
-  border-radius: .55rem;
-}
-.example figcaption { color: var(--body); font-weight: 500; font-size: .875rem; }
-.example blockquote {
-  margin: 1rem 0 1.65rem;
-  font: normal clamp(1.3rem, 1.78vw, 1.75rem)/1.35 Georgia, "Times New Roman", serif;
-  letter-spacing: -.024em;
-  text-wrap: pretty;
-}
-.example dl {
-  grid-template-columns: minmax(0, 1fr) auto;
-  justify-content: stretch;
-  gap: 0;
-  line-height: 1.5;
-  color: var(--body);
-}
-.example dt, .example dd { border-top: 1px solid #c4d2cc; padding-block: .72rem; }
-.example dd { color: var(--ink); text-align: right; padding-left: .6rem; font-weight: 600; }
+/* Data extraction */
+.extraction { grid-template-columns: 1fr 1.08fr; align-items: start; }
+.extraction h2 { margin-bottom: 0; }
 
 /* Team */
 .team { padding-block: var(--space); }
@@ -605,8 +583,7 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .profiles { margin-top: 1.3rem; }
   .profiles p { max-width: none; }
   .papers a { padding-block: 1.08rem; }
-  .example { padding: clamp(1.12rem, 5vw, 2rem); }
-  .example dl { font-size: .91rem; }
+  .extraction { gap: 1.25rem; }
   .extraction .label { font-size: .7rem; }
 }
 
@@ -643,10 +620,10 @@ dd { font-variant-numeric: tabular-nums; color: white; }
   .contact > div { grid-column: 1 / -1; }
   .email { font-size: 15pt; }
   .legal { padding: 0; }
-  .systems, .systems .label, .systems .feature p:not(.label), .papers small, .example { background: white; color: black; }
+  .systems, .systems .label, .systems .feature p:not(.label), .papers small { background: white; color: black; }
   .papers { margin-top: 1rem; }
   .papers a, .papers small { font-size: 10pt; padding-block: .2rem; }
-  .example { display: none; }
+  .extraction h2 { margin-bottom: .5rem; }
   .team { padding-block: 1rem; }
   .profiles { gap: 1.5rem; margin-top: .5rem; }
   .profiles article { break-inside: avoid; padding-top: .5rem; }
